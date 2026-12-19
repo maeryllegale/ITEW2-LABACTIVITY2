@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0" />
+    <title>LAB ACT 4 | Student Record & Status Tracker</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container py-5">
+      <form id="RecordTracker">
+        <h1>Student Record & Status Tracker</h1>
+
+
+        <div class="mb-3">
+          <label for="studentName" class="form-label"> Student Name: </label>
+          <input type="text" class="form-control" id="studentName"/>
+        </div>
+
+        <div class="mb-3">
+          <label for="section" class="form-label"> Course/ Section: </label>
+          <input type="text" class="form-control" id="section" />
+        </div>
+
+        <div class="container my-4">
+          <div class="row g-3">
+            <div class="col-12 col-md-4">
+              <label for="prelimGrade" class="form-label">
+                Prelim Grade:
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                class="form-control"
+                id="prelimGrade"
+              />
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label for="midtermGrade" class="form-label">
+                Midterm Grade:
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                class="form-control"
+                id="midtermGrade"
+              />
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label for="finalsGrade" class="form-label">
+                Finals Grade:
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                class="form-control"
+                id="finalsGrade"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <button type="submit" class="btn btn-success">Add Student</button>
+
+          <button type="button" class="btn btn-secondary" id="clearAll">
+            Clear All
+          </button>
+        </div>
+
+        <p id="errorMessage" class="text-danger mt-3"></p>
+
+        <table class="table table-bordered mt-4">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Course/ Section</th>
+              <th class="fixed-width">Prelim</th>
+              <th class="fixed-width">Midterm</th>
+              <th class="fixed-width">Finals</th>
+              <th class="fixed-width">Computed Grade</th>
+              <th class="fixed-width">Remarks</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+
+        <h4 class="text-end mt-4">
+            Total Students: <span id="totalStudents"> 0</span> | 
+            Class Average:<span id="classAverage">  0.00 </span>
+        </h4>
+      </form>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
